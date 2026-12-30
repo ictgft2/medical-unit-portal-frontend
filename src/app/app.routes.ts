@@ -1,3 +1,21 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'sign-in' },
+  {
+    path: 'sign-in',
+    loadComponent: () =>
+      import('./auth/sign-in/sign-in').then((module) => module.SignIn),
+  },
+  {
+    path: 'sign-up',
+    loadComponent: () =>
+      import('./auth/sign-up/sign-up').then((module) => module.SignUp),
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./dashboard/dashboard').then((module) => module.Dashboard),
+  },
+  { path: '**', redirectTo: 'sign-in' },
+];

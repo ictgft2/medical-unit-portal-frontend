@@ -1,0 +1,123 @@
+<main class="auth-page">
+  <aside class="story-panel" aria-label="About MSU Medical Centre">
+    <a class="brand" routerLink="/sign-in" aria-label="MSU Medical Centre home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+        </svg>
+      </span>
+      <span>MSU Medical Centre</span>
+    </a>
+
+    <div class="story-copy">
+      <p class="eyebrow">Care, connected</p>
+      <h1>Your health journey, all in one place.</h1>
+      <p>
+        Securely stay on top of appointments, care updates, and the people looking
+        after you.
+      </p>
+      <div class="care-card">
+        <span class="care-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M3 12h4l2.2-5 4.1 10 2.1-5H21"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <p>
+          <strong>Care that keeps you moving</strong>
+          <span>Your medical centre, close at hand.</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="trust-note">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 3 19 6v5c0 4.7-2.9 8.3-7 10-4.1-1.7-7-5.3-7-10V6l7-3Z"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linejoin="round"
+        />
+        <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+      </svg>
+      Your information is treated with care and kept private.
+    </p>
+  </aside>
+
+  <section class="form-panel" aria-labelledby="sign-in-title">
+    <div class="auth-card">
+      <a class="brand mobile-brand" routerLink="/sign-in" aria-label="MSU Medical Centre home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+        </span>
+        <span>MSU Medical Centre</span>
+      </a>
+      <p class="eyebrow">Patient portal</p>
+      <h2 id="sign-in-title">Welcome back</h2>
+      <p class="auth-intro">Sign in to continue to your secure patient account.</p>
+
+      <form class="auth-form" (ngSubmit)="onSubmit()">
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div class="form-options">
+          <label class="check-option">
+            <input type="checkbox" name="remember" />
+            <span>Remember me</span>
+          </label>
+          <span class="field-label">Need help? Contact the centre</span>
+        </div>
+
+        <button class="primary-button" type="submit">
+          Sign in
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        @if (formMessage()) {
+          <p class="form-status" role="status">{{ formMessage() }}</p>
+        }
+      </form>
+
+      <p class="auth-switch">
+        New to the patient portal?
+        <a class="text-link" routerLink="/sign-up">Create an account</a>
+      </p>
+      <p class="legal-copy">
+        By continuing, you agree to use this portal for your own care and to keep
+        your sign-in details private.
+      </p>
+    </div>
+  </section>
+</main>
